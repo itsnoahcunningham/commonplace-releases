@@ -38,10 +38,16 @@ export function downloadLinks(repo) {
 }
 
 export const NAMES = { mac: "Mac", windows: "Windows" };
+/** The Windows download is offered (Noah, 2026-12-04: Mac only until he's happy with the Mac app). */
+export const WINDOWS_OPEN = false;
 
 /** What the main Download button says and where it goes, for this computer. */
-export function mainButton(platform, links) {
+export function mainButton(platform, links, windowsOpen = WINDOWS_OPEN) {
   if (!links) return { label: "Downloads open soon", href: "download.html", other: null };
+  if (!windowsOpen) {
+    if (platform === "mac") return { label: "Download for Mac", href: links.mac, other: null };
+    return { label: "Download for Mac", href: "download.html", other: null };
+  }
   if (platform === "mac" || platform === "windows") {
     const other = platform === "mac" ? "windows" : "mac";
     return { label: `Download for ${NAMES[platform]}`, href: links[platform], other: { label: `Also for ${NAMES[other]}`, href: links[other] } };
@@ -54,6 +60,7 @@ function fill() {
   const links = downloadLinks(SITE.releasesRepo);
   document.documentElement.dataset.platform = platform;
   document.documentElement.dataset.downloads = links ? "open" : "soon";
+  document.documentElement.dataset.windows = WINDOWS_OPEN ? "open" : "later";
   for (const el of document.querySelectorAll("[data-main-download]")) {
     const b = mainButton(platform, links);
     el.textContent = b.label;

@@ -158,6 +158,7 @@ p { margin: 0 0 1em; }
 html:not([data-downloads="soon"]) .when-soon { display: none; }
 html[data-downloads="soon"] .when-open { display: none; }
 html:not([data-platform="phone"]) .when-phone { display: none; }
+html:not([data-platform="windows"][data-windows="later"]) .when-windows { display: none; }
 
 /* ---- Long pages (help, privacy) ---- */
 .page { padding-top: 48px; }
