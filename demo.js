@@ -1,6 +1,6 @@
 // The homepage's moving demo: a small copy of the app's screens, drawn in HTML and CSS and
-// stepped through by this script (no video, nothing fetched from anywhere). Three scenes on a
-// loop: outlining a text, everything on a passage, and preaching from it.
+// stepped through by this script (no video, nothing fetched from anywhere). Four scenes on a
+// loop: sermon notes by hand, every note on a passage, outlining a text, and preaching from it.
 //
 // Each scene is a list of steps. A step is only a number put on the scene (data-step); the
 // stylesheet says what each step shows, so the motion is all CSS transitions. That keeps it
@@ -11,10 +11,16 @@
 // (Noah, 2026-11-10: a caption per step went by too quickly).
 const SCENES = [
   {
+    id: "sermon",
+    label: "Sermon notes by hand",
+    steps: [900, 1300, 1700, 1700, 1500, 3600],
+    say: "Write over your notes. Tap your writing to hear that moment.",
+  },
+  {
     id: "passage",
-    label: "Everything on a passage",
+    label: "Every note on a passage",
     steps: [1400, 1700, 1700, 1700, 3200],
-    say: "Your sermons, books and notes, beside the passage.",
+    say: "Every note you've taken on it, beside the passage.",
   },
   {
     id: "outline",
@@ -49,6 +55,7 @@ export function startDemo(root) {
   const scenes = SCENES.map((s) => ({ ...s, el: root.querySelector(`[data-scene="${s.id}"]`) }));
   const tabs = [...root.querySelectorAll("[data-tab]")];
   const clock = root.querySelector("[data-clock]");
+  const rec = root.querySelector("[data-rec]");
   const sayBox = root.querySelector("[data-say]");
   const preach = scenes.find((s) => s.id === "preach");
   /** The little window's line: it steps back, changes, and pops in again. */
@@ -117,6 +124,14 @@ export function startDemo(root) {
     tabs[n]?.classList.add("run");
   };
 
+  // The sermon recording's time runs while its scene is up.
+  let recSeconds = 14 * 60 + 32;
+  setInterval(() => {
+    const scene = scenes.find((s) => s.id === "sermon");
+    if (!rec || calm || !scene?.el.classList.contains("on")) return;
+    recSeconds += 1;
+    rec.textContent = `${Math.floor(recSeconds / 60)}:${String(recSeconds % 60).padStart(2, "0")}`;
+  }, 1000);
   // The preaching timer ticks whenever its scene is up.
   setInterval(() => {
     if (!clock || calm || !preach.el.classList.contains("on")) return;

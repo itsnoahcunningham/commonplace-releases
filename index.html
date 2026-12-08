@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Commonplace Study: the note-taking and productivity app for pastors</title>
-  <meta name="description" content="The note-taking and productivity app for pastors: your notes, books, to-dos and calendar in one place, connected by Scripture. For Mac and Windows.">
+  <title>Commonplace Study: Bible notes by hand, beside the passage</title>
+  <meta name="description" content="Bible notes for pastors and church members: write your sermon notes by hand with Apple Pencil while the sermon records, and see every note you've written beside the passage. For iPad and Mac.">
   <link rel="icon" href="img/icon-128.png">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="site.js"></script>
@@ -25,19 +25,31 @@
       <div class="wrap">
         <img class="mark" src="img/symbol-ivory.png" alt="">
         <h1>Commonplace Study</h1>
-        <p class="tagline">Search a passage. See everything you've ever read, written, or preached on it.</p>
-        <p class="secondary">Notes, books, to-dos and calendar for pastors, connected by Scripture.</p>
+        <p class="tagline">Write it by hand. Find it by passage.</p>
+        <p class="secondary">Sermon notes with Apple Pencil, the sermon recorded as you write, and every note you've ever taken right beside the Bible. For pastors and church members.</p>
         <div class="buttons">
           <a class="button" data-main-download href="download.html">Download</a>
           <a class="link" data-other-download href="download.html"></a>
         </div>
         <!-- The moving demo (demo.js): a small copy of the app's screens, stepped through on a loop. -->
         <div class="demo" data-demo>
-          <div class="demo-win" role="img" aria-label="Commonplace Study at work: a passage with your sermon, books and notes beside it; a text outlined with brackets and sermon points; a sermon in Preaching mode with a timer.">
+          <div class="demo-win" role="img" aria-label="Commonplace Study at work: handwritten sermon notes over a typed outline while the sermon records; a passage with your notes, sermons and books beside it; a text outlined with brackets and sermon points; a sermon in Preaching mode with a timer.">
             <div class="demo-bar"><span></span><span></span><span></span><b>Commonplace Study</b></div>
             <div class="demo-stage">
 
-              <div class="demo-scene on ge1 ge2 ge3 ge4" data-scene="passage" data-step="4">
+              <div class="demo-scene on ge1 ge2 ge3 ge4 ge5" data-scene="sermon" data-step="5">
+                <div class="dn-bar"><i class="dn-rec"></i><b>Recording</b><span data-rec>14:32</span><em>★ Mark</em><u>Hebrews 12:1–3</u></div>
+                <div class="dn-page">
+                  <small>Sunday morning</small>
+                  <h4>Run with Endurance</h4>
+                  <p class="dn-verse">Let us run with patience the race that is set before us, looking unto Jesus the author and finisher of our faith.</p>
+                  <p class="dn-pt">1. Lay aside every weight <small>v. 1</small><span class="hw h1">what am I carrying? &rarr; let it go</span><span class="dn-play p1">▶ 06:12</span></p>
+                  <p class="dn-pt">2. <span class="dn-ring">Look unto Jesus<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M8 22 C 6 6, 70 2, 92 14 C 102 22, 84 36, 46 36 C 18 36, 2 30, 10 16"/></svg></span> <small>v. 2</small><span class="hw h2">not at the race &mdash; at Him!</span><span class="dn-play p2">▶ 14:05</span></p>
+                  <p class="dn-pt">3. Consider him, lest ye be wearied <small>v. 3</small><span class="hw h3">He finished it first</span><span class="dn-play p3">▶ 21:40</span></p>
+                </div>
+              </div>
+
+              <div class="demo-scene" data-scene="passage" data-step="0">
                 <div class="dp-text">
                   <small>Romans</small>
                   <h4>Chapter 8</h4>
@@ -102,43 +114,45 @@
             </div>
           </div>
           <!-- The little window that says, in a line, what the app is doing at each step. -->
-          <p class="demo-say in" data-say aria-live="off">Your sermons, books and notes, beside the passage.</p>
+          <p class="demo-say in" data-say aria-live="off">Write over your notes. Tap your writing to hear that moment.</p>
           <div class="demo-tabs" role="tablist" aria-label="What the demo is showing">
-            <button role="tab" data-tab class="on" aria-selected="true">Everything on a passage</button>
+            <button role="tab" data-tab class="on" aria-selected="true">Sermon notes by hand</button>
+            <button role="tab" data-tab aria-selected="false">Every note on a passage</button>
             <button role="tab" data-tab aria-selected="false">Outline a text</button>
             <button role="tab" data-tab aria-selected="false">Preach it</button>
           </div>
         </div>
-        <noscript><img class="shot" src="img/app-desk.png" width="1600" height="1042" alt="Commonplace Study's Desk: today's events, the note you were writing, the passage you last read, and the books you're reading."></noscript>
+        <noscript><img class="shot" src="img/app-passage.png" width="1600" height="1042" alt="Romans 8 in Commonplace Study: handwriting in the margin, and your notes and sermons on its verses beside the text."></noscript>
       </div>
     </section>
 
     <section class="point flip">
       <div class="wrap">
         <div class="point-text">
-          <h2>Start at your Desk</h2>
-          <p>Today's meetings, the note you were writing, the passage you last read and the books you're reading, all on the first page.</p>
+          <h2>Sermon notes, by hand</h2>
+          <p>Take notes on the iPad with Apple Pencil, right over your typing, the way you would on paper. Circle a word, underline a line, write in the margin.</p>
+          <p>Record the sermon as you go. Later, tap anything you wrote and hear what was being preached at that moment.</p>
         </div>
-        <img class="point-shot" src="img/app-desk.png" width="1600" height="1042" loading="lazy" alt="The Desk: today's events across the top, the note you last edited, Romans 8:28 where you left off, and your books on a shelf.">
+        <img class="point-shot" src="img/app-sermon.png" width="1600" height="896" loading="lazy" alt="A sermon note on Hebrews 12:1–3: a typed outline with handwriting over it, a circle around 'Look unto Jesus', and a play button beside each handwritten line that opens the recording at that moment.">
       </div>
     </section>
 
     <section class="point">
       <div class="wrap">
         <div class="point-text">
-          <h2>Everything on a passage</h2>
-          <p>Open a chapter and your sermons, notes and books on it are there beside the verses.</p>
+          <h2>Every note, beside the passage</h2>
+          <p>Open a chapter and every note you've taken on it is there beside the verses: last Sunday's sermon notes, your study, the books that quote it.</p>
           <p>Write "Rom 8:28" anywhere and it's linked.</p>
-          <p>Write in the margin with the Pen, like in a paper Bible. It stays beside its verse.</p>
+          <p>Mark up the text with Apple Pencil like a paper Bible. Underlines and circles stay on their words.</p>
         </div>
-        <img class="point-shot" src="img/app-passage.png" width="1600" height="1042" loading="lazy" alt="Romans 8 in the Bible: a handwritten note in the left margin, and on the right the meetings, journal entries and sermons that cite its verses.">
+        <img class="point-shot" src="img/app-passage.png" width="1600" height="1042" loading="lazy" alt="Romans 8 in the Bible: a handwritten note in the left margin, and on the right the notes and sermons that cite its verses.">
       </div>
     </section>
 
     <section class="pulpit">
       <div class="wrap">
         <div class="point-text">
-          <h2>From the text to the pulpit</h2>
+          <h2>For pastors: from the text to the pulpit</h2>
           <p>Outline a passage with brackets and sermon points. Turn it into a manuscript. Preach from it with a timer.</p>
         </div>
         <div class="pair">
@@ -158,17 +172,6 @@
       </div>
     </section>
 
-    <section class="point">
-      <div class="wrap">
-        <div class="point-text">
-          <h2>Your week in one place</h2>
-          <p>To-dos and your calendar on one page. Drag a to-do onto the week to set the time aside.</p>
-          <p>Works with Google, Outlook or iCloud.</p>
-        </div>
-        <img class="point-shot" src="img/app-plan.png" width="1600" height="1042" loading="lazy" alt="Plan: the week's services, meetings and visits, with upcoming to-dos and events listed beside it.">
-      </div>
-    </section>
-
     <section class="yours">
       <div class="wrap">
         <div class="point-text">
@@ -179,7 +182,6 @@
             <li>Works offline</li>
             <li>Nothing sent to us</li>
           </ul>
-          <p class="ai-line">Use Claude? Commonplace Study works with your own, so it can search your notes and books when you ask. It's off until you set it up.</p>
         </div>
         <div class="files" aria-label="Your notes folder: plain Markdown files">
           <div class="files-bar"><span></span><span></span><span></span><b>Commonplace Study</b></div>
@@ -188,10 +190,9 @@
               <li class="folder">Notebook</li>
               <li class="sel">No Condemnation (Romans 8.1-17).md</li>
               <li>Peace with God (Romans 5.1-11).md</li>
-              <li>Elders meeting.md</li>
               <li>Baxter on the work of the pastor.md</li>
-              <li class="folder">Tasks</li>
-              <li>Church.md</li>
+              <li class="folder">Sermon Notes</li>
+              <li>Run with Endurance (Hebrews 12.1-3).md</li>
             </ul>
             <pre class="files-text"><span class="fm">---
 passage: "Romans 8:1–17"
@@ -207,12 +208,12 @@ status: draft
 
     <section class="cta">
       <div class="wrap">
-        <h2>Every note, every task, every text — all connected.</h2>
-        <p class="muted">For Mac (Windows later). Free while it's in testing.</p>
+        <h2>Write it by hand. Find it by passage.</h2>
+        <p class="muted">For Mac now, free while it's in testing. The iPad app is coming to the App Store.</p>
         <div class="buttons">
           <a class="button" data-main-download href="download.html">Download</a>
         </div>
-        <p class="maker">Made by a pastor-in-training, for pastors. It's still in testing: <a data-email="Commonplace Study" href="#">tell me what's missing</a>.</p>
+        <p class="maker">Made by a pastor-in-training, for pastors and the people in the pews. It's still in testing: <a data-email="Commonplace Study" href="#">tell me what's missing</a>.</p>
       </div>
     </section>
 
