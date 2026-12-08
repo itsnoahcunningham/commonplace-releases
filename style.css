@@ -53,7 +53,9 @@ p { margin: 0 0 1em; }
 
 /* ---- Header and footer ---- */
 .site-head { border-bottom: 1px solid var(--hairline); }
-.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding: 14px 0; }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 14px 0; }
+/* A phone: the name and Download stay on one line (Noah, 2026-12-08: the header looked broken). */
+@media (max-width: 520px) { .brand { font-size: 19px; gap: 8px; } .brand img { height: 24px; } }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 500 24px var(--display); }
 .brand img { height: 30px; width: auto; }
 .brand .light { display: var(--logo-light); }
@@ -227,15 +229,17 @@ kbd, .ui { font: 600 0.85em var(--sans); background: var(--bg-raised); border: 1
 .dn-page h4 { margin: 0.3cqw 0 1cqw; font: 500 3.2cqw var(--display); }
 .dn-verse { margin-bottom: 3cqw !important; padding-left: 1.2cqw; border-left: 0.3cqw solid var(--exe); font-style: italic; color: var(--text-soft); font-size: 1.6cqw; }
 .dn-pt { position: relative; margin: 0 0 4.2cqw !important; font-size: 2.2cqw; }
-.dn-pt small { margin-left: 0.6cqw; font: 600 1cqw var(--sans); color: var(--exe); }
+.dn-pt small { margin-left: 0.6cqw; position: relative; font: 600 1cqw var(--sans); color: var(--exe); }
 .dn-ring { position: relative; }
-.dn-ring svg { position: absolute; left: -2.2cqw; top: -1cqw; width: calc(100% + 4cqw); height: calc(100% + 2cqw); overflow: visible; }
-.dn-ring path { fill: none; stroke: var(--ink); stroke-width: 0.25cqw; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s ease; }
+.dn-ring svg { position: absolute; left: -1.7cqw; top: -2.3cqw; width: 20.8cqw; height: 5.6cqw; overflow: visible; }
+.dn-ring path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s ease-in-out; }
 .ge3 .dn-ring path { stroke-dashoffset: 0; }
-.dn-ring svg path { stroke-width: 2.2px; }
-.hw { position: absolute; left: 46cqw; top: -0.6cqw; font: 500 2.7cqw/1 "Caveat", var(--serif); color: var(--ink); white-space: nowrap; transform: rotate(-2.5deg); clip-path: inset(0 100% 0 0); transition: clip-path 1.3s steps(14, end); }
-.hw.h3 { left: 42cqw; top: 1.6cqw; transform: rotate(-1.5deg); }
-.ge2 .h1, .ge3 .h2, .ge4 .h3 { clip-path: inset(-20% -6% -20% -2%); }
+.hw { position: absolute; left: 46cqw; top: -0.7cqw; color: var(--ink); line-height: 0; transform: rotate(-2.5deg); transform-origin: left center; }
+.hw.h3 { left: 42cqw; top: 1.5cqw; transform: rotate(-1.5deg); }
+.hw svg { height: 3.4cqw; width: auto; overflow: visible; }
+.hw path { fill: none; stroke: currentColor; stroke-width: 42; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; transition: stroke-dashoffset 0s; }
+/* Written a letter at a time (--d: when the letter starts, --t: how long it takes; scripts/website-handwriting.mjs). */
+.ge2 .h1 path, .ge3 .h2 path, .ge4 .h3 path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--t) linear var(--d); }
 .dn-play { position: absolute; left: 39.5cqw; top: 0.1cqw; padding: 0.25cqw 0.7cqw; border-radius: 999px; background: rgba(143, 184, 255, 0.16); color: var(--ink); font: 600 1cqw var(--sans); opacity: 0; transform: scale(0.8); transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1); }
 .dn-play.p3 { left: 35.5cqw; top: 1.9cqw; }
 .ge5 .dn-play { opacity: 1; transform: none; }
@@ -351,3 +355,4 @@ kbd, .ui { font: 600 0.85em var(--sans); background: var(--bg-raised); border: 1
   .pulpit { padding-top: 64px; }
   .pair { grid-template-columns: minmax(0, 1fr); }
 }
+.dn-after { margin-left: 2.4cqw !important; }
